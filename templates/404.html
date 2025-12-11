@@ -1,0 +1,124 @@
+{% extends 'base.html' %}
+
+{% block title %}页面未找到 - 绿色共享 · 生态科普{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container text-center">
+    <div class="error-container">
+      <h1 class="error-code">404</h1>
+      <h2 class="error-title">页面未找到</h2>
+      <p class="error-desc">
+        抱歉，您访问的页面不存在或已被移动。
+        请检查您输入的网址是否正确，或返回首页继续浏览。
+      </p>
+      <div class="error-actions">
+        <a href="/" class="btn btn-primary">返回首页</a>
+        <a href="/science" class="btn btn-secondary">浏览生态科普</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<style>
+.error-container {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 80px 20px;
+}
+
+.error-code {
+  font-size: 8rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, #2ECC71, #3498DB);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin: 0;
+  line-height: 1;
+}
+
+.error-title {
+  font-size: 2.5rem;
+  margin: 20px 0;
+  color: #333;
+}
+
+.error-desc {
+  font-size: 1.1rem;
+  color: #666;
+  margin-bottom: 40px;
+  line-height: 1.6;
+}
+
+.error-actions {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-block;
+  padding: 12px 24px;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  font-size: 1rem;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #2ECC71, #27AE60);
+  color: white;
+  box-shadow: 0 4px 15px rgba(46, 204, 113, 0.3);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(46, 204, 113, 0.4);
+}
+
+.btn-secondary {
+  background: white;
+  color: #3498DB;
+  border: 2px solid #3498DB;
+  box-shadow: 0 4px 15px rgba(52, 152, 219, 0.1);
+}
+
+.btn-secondary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(52, 152, 219, 0.2);
+  background: #3498DB;
+  color: white;
+}
+
+@media (max-width: 768px) {
+  .error-code {
+    font-size: 5rem;
+  }
+  
+  .error-title {
+    font-size: 2rem;
+  }
+  
+  .error-container {
+    padding: 60px 20px;
+  }
+  
+  .error-actions {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .btn {
+    width: 100%;
+    max-width: 250px;
+  }
+}
+</style>
+{% endblock %}

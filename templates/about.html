@@ -1,0 +1,99 @@
+{% extends 'base.html' %}
+{% block title %}关于项目{% endblock %}
+{% block content %}
+<div style="background: linear-gradient(180deg, rgba(46, 204, 113, 0.1) 0%, rgba(255,255,255,0) 100%); padding-top: 60px; padding-bottom: 60px;">
+  <section class="container reveal">
+    <div style="text-align: center; max-width: 800px; margin: 0 auto 60px;">
+      <h1 style="font-size: 3rem; margin-bottom: 20px; color: var(--green-dark);">关于 · 绿色共享</h1>
+      <p style="font-size: 1.25rem; color: var(--text-light); line-height: 1.6;">
+        本作品旨在以直观的网页交互与轻量动效传播生态保护知识，倡导绿色生活方式，服务科普教育与示范推广。
+      </p>
+    </div>
+
+    <!-- Core Values -->
+    <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; margin-bottom: 80px;">
+      <div class="card glass" style="text-align: center; padding: 40px 20px;">
+        <div style="font-size: 3rem; margin-bottom: 20px;">📚</div>
+        <h3 style="margin-bottom: 10px;">科普教育</h3>
+        <p style="color: var(--text-light);">图文并茂的生态知识库，让环保知识触手可及。</p>
+      </div>
+      <div class="card glass" style="text-align: center; padding: 40px 20px;">
+        <div style="font-size: 3rem; margin-bottom: 20px;">🎮</div>
+        <h3 style="margin-bottom: 10px;">互动体验</h3>
+        <p style="color: var(--text-light);">碳足迹计算器与生态地图，让参与环保变得有趣。</p>
+      </div>
+      <div class="card glass" style="text-align: center; padding: 40px 20px;">
+        <div style="font-size: 3rem; margin-bottom: 20px;">🌱</div>
+        <h3 style="margin-bottom: 10px;">低碳实践</h3>
+        <p style="color: var(--text-light);">汇集全球优秀案例，激发创新思维与行动。</p>
+      </div>
+    </div>
+
+    <!-- Project Modules & Tech -->
+    <div class="grid" style="gap: 60px; align-items: center;">
+      <div>
+        <h2 style="margin-bottom: 30px; position: relative; display: inline-block;">
+          核心模块
+          <span style="position: absolute; bottom: -5px; left: 0; width: 100%; height: 8px; background: rgba(46, 204, 113, 0.2); z-index: -1;"></span>
+        </h2>
+        <ul style="list-style: none; padding: 0; display: grid; gap: 20px;">
+          <li style="display: flex; align-items: center; gap: 15px; font-size: 1.1rem;">
+            <span style="background: var(--green); color: white; width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center;">1</span>
+            <strong>生态科普：</strong> 深入浅出的环保知识图谱
+          </li>
+          <li style="display: flex; align-items: center; gap: 15px; font-size: 1.1rem;">
+            <span style="background: var(--green); color: white; width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center;">2</span>
+            <strong>碳足迹计算器：</strong> 量化个人行为的环境影响
+          </li>
+          <li style="display: flex; align-items: center; gap: 15px; font-size: 1.1rem;">
+            <span style="background: var(--green); color: white; width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center;">3</span>
+            <strong>生态地图：</strong> 发现身边的绿色角落
+          </li>
+          <li style="display: flex; align-items: center; gap: 15px; font-size: 1.1rem;">
+            <span style="background: var(--green); color: white; width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center;">4</span>
+            <strong>案例创意库：</strong> 借鉴他山之石，启发创新
+          </li>
+        </ul>
+      </div>
+      
+      <div class="glass" style="padding: 40px;">
+        <h3 style="margin-bottom: 20px;">🌟 愿景与规划</h3>
+        <p style="margin-bottom: 20px; color: var(--text-light);">
+          致力于构建更开放、更连接的绿色生态系统，让环保成为一种生活习惯。
+        </p>
+        <div style="display: flex; flex-direction: column; gap: 15px;">
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <span style="background: rgba(46, 204, 113, 0.1); color: var(--green); padding: 8px; border-radius: 8px;">📱</span>
+            <span>构建开放连接的绿色生态系统，让环保成为生活习惯</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <span style="background: rgba(52, 152, 219, 0.1); color: #3498DB; padding: 8px; border-radius: 8px;">🤝</span>
+            <span>通过移动端和小程序，建立环保组织合作网络并开放环境数据API</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <span style="background: rgba(241, 196, 15, 0.1); color: #F1C40F; padding: 8px; border-radius: 8px;">📊</span>
+            <span>促进公众参与和信息共享，推动可持续发展</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Team / CTA -->
+    <div style="margin-top: 100px; text-align: center; background: #56dd8e; color: white; padding: 60px 20px; border-radius: 24px; position: relative; overflow: hidden;">
+      <div style="position: relative; z-index: 1;">
+        <h2 style="margin-bottom: 20px; color: white;">加入绿色行动</h2>
+        <p style="margin-bottom: 30px; opacity: 0.8; max-width: 600px; margin-left: auto; margin-right: auto;">
+          无论是代码贡献还是内容创作，我们都欢迎您的加入。让我们一起为地球发声！
+        </p>
+        <div style="display: flex; justify-content: center; gap: 20px;">
+          <a href="mailto:contact@greenshare.org" class="btn ghost" style="color: white; border-color: white;">联系我们</a>
+        </div>
+      </div>
+      <!-- Background Pattern -->
+      <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0.1; background-image: repeating-linear-gradient(45deg, transparent, transparent 10px, #fff 10px, #fff 20px);"></div>
+    </div>
+
+  </section>
+</div>
+{% endblock %}
+

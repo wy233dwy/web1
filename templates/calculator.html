@@ -1,0 +1,89 @@
+{% extends 'base.html' %}
+{% block title %}碳足迹计算器{% endblock %}
+{% block content %}
+  <section class="container" style="max-width: 900px; padding-bottom: 60px;">
+    <div class="glass reveal" style="padding: 40px; border-radius: 30px; margin-top: 40px; position: relative; overflow: hidden;">
+      <!-- Decorative Circle -->
+      <div style="position: absolute; top: -50px; right: -50px; width: 200px; height: 200px; background: var(--gradient-primary); opacity: 0.1; border-radius: 50%; filter: blur(40px);"></div>
+
+      <div class="text-center" style="margin-bottom: 40px;">
+        <h2 class="page-title" style="margin: 0 0 16px;">👣 碳足迹计算器</h2>
+        <p class="muted">输入您的典型一周数据，我们将为您生成专属的碳排放报告。</p>
+      </div>
+
+      <form id="calc-form" class="calc-form" aria-describedby="calc-help">
+        
+        <div class="form-section">
+          <h3 style="margin-bottom: 20px; font-size: 1.1rem; color: var(--green-dark); display: flex; align-items: center; gap: 8px;">
+            🚗 交通出行
+          </h3>
+          <div class="grid form-grid" style="grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));">
+            <label class="input-group">
+              <span class="label-text">私家车 (km)</span>
+              <input type="number" step="0.1" name="km_car" min="0" placeholder="0" class="form-control">
+            </label>
+            <label class="input-group">
+              <span class="label-text">公交/地铁 (km)</span>
+              <input type="number" step="0.1" name="km_bus" min="0" placeholder="0" class="form-control">
+            </label>
+            <label class="input-group">
+              <span class="label-text">火车/高铁 (km)</span>
+              <input type="number" step="0.1" name="km_rail" min="0" placeholder="0" class="form-control">
+            </label>
+            <label class="input-group">
+              <span class="label-text">飞机航班 (km)</span>
+              <input type="number" step="0.1" name="km_flight" min="0" placeholder="0" class="form-control">
+            </label>
+          </div>
+        </div>
+
+        <div class="form-section" style="margin-top: 30px;">
+          <h3 style="margin-bottom: 20px; font-size: 1.1rem; color: #F39C12; display: flex; align-items: center; gap: 8px;">
+            ⚡ 家庭能耗
+          </h3>
+          <div class="grid form-grid" style="grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));">
+            <label class="input-group">
+              <span class="label-text">家庭用电 (kWh)</span>
+              <input type="number" step="0.1" name="kwh" min="0" placeholder="0" class="form-control">
+            </label>
+          </div>
+        </div>
+
+        <div class="form-section" style="margin-top: 30px;">
+          <h3 style="margin-bottom: 20px; font-size: 1.1rem; color: #E74C3C; display: flex; align-items: center; gap: 8px;">
+            🥩 饮食习惯
+          </h3>
+          <div class="grid form-grid" style="grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));">
+            <label class="input-group">
+              <span class="label-text">牛肉/羊肉 (kg)</span>
+              <input type="number" step="0.1" name="beef" min="0" placeholder="0" class="form-control">
+            </label>
+            <label class="input-group">
+              <span class="label-text">猪肉 (kg)</span>
+              <input type="number" step="0.1" name="pork" min="0" placeholder="0" class="form-control">
+            </label>
+            <label class="input-group">
+              <span class="label-text">鸡肉/禽类 (kg)</span>
+              <input type="number" step="0.1" name="chicken" min="0" placeholder="0" class="form-control">
+            </label>
+            <label class="input-group">
+              <span class="label-text">蔬菜/水果 (kg)</span>
+              <input type="number" step="0.1" name="veg" min="0" placeholder="0" class="form-control">
+            </label>
+          </div>
+        </div>
+
+        <div class="form-actions" style="margin-top: 40px; display: flex; justify-content: center; gap: 20px;">
+          <button type="submit" class="btn primary pulse" style="padding: 14px 40px; font-size: 1.1rem;">开始计算</button>
+          <button type="reset" class="btn ghost">重置数据</button>
+        </div>
+      </form>
+
+      <div id="calc-result" class="result" aria-live="polite" style="display: none; margin-top: 40px; background: rgba(255,255,255,0.6); backdrop-filter: blur(10px);"></div>
+    </div>
+  </section>
+{% endblock %}
+{% block scripts %}
+  <script src="{{ url_for('static', filename='js/calculator.js') }}" defer></script>
+{% endblock %}
+

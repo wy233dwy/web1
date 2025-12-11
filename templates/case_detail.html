@@ -1,0 +1,307 @@
+{% extends 'base.html' %}
+{% block title %}{{ item.name }} - 案例详情{% endblock %}
+{% block content %}
+  <section class="container" style="padding-top: 40px; padding-bottom: 80px;">
+    
+    <!-- Breadcrumb -->
+    <div class="reveal" style="margin-bottom: 24px; color: var(--text-light);">
+      <a href="/cases" style="color: var(--green); text-decoration: none; font-weight: 500;">&larr; 返回案例库</a>
+    </div>
+
+    {% if item %}
+    <div class="glass reveal" style="padding: 0; border-radius: 24px; overflow: hidden;">
+      
+      <!-- Hero Image -->
+      <div style="height: 300px; position: relative; overflow: hidden;">
+        <div style="background: linear-gradient(135deg, #2ECC71, #3498DB); width: 100%; height: 100%; position: absolute; z-index: 0; opacity: 0.2;"></div>
+        <img src="{{ item.cover }}" alt="{{ item.name }}" 
+             style="width: 100%; height: 100%; object-fit: cover; position: relative; z-index: 1;"
+             onerror="this.style.display='none';">
+        <div style="position: absolute; bottom: 0; left: 0; width: 100%; background: linear-gradient(to top, rgba(0,0,0,0.7), transparent); padding: 40px; z-index: 2;">
+          <h1 style="color: #fff; margin: 0; font-size: 2.5rem; text-shadow: 0 2px 4px rgba(0,0,0,0.3);">{{ item.name }}</h1>
+        </div>
+      </div>
+
+      <div class="grid" style="grid-template-columns: 2fr 1fr; gap: 0;">
+        
+        <!-- Main Content -->
+        <div style="padding: 40px;">
+          <div style="display: flex; gap: 12px; margin-bottom: 24px;">
+            <span class="tag {{ item.type }}">{{ item.type }}</span>
+            <span class="tag" style="background: rgba(0,0,0,0.05); color: var(--text-light);">🏢 {{ item.org }}</span>
+          </div>
+
+          <h3 style="margin-bottom: 16px; color: var(--text);">项目影响力</h3>
+          <div style="background: rgba(46, 204, 113, 0.1); border-left: 4px solid var(--green); padding: 20px; border-radius: 0 8px 8px 0; margin-bottom: 30px;">
+            <p style="margin: 0; font-weight: 600; color: var(--green-dark); font-size: 1.1rem;">{{ item.impact }}</p>
+          </div>
+
+          <h3 style="margin-bottom: 16px; color: var(--text);">详细介绍</h3>
+          <p style="font-size: 1.1rem; line-height: 1.8; color: var(--text-light); margin-bottom: 30px;">
+            {{ item.content if item.content else "暂无详细介绍。" }}
+          </p>
+
+          {% if item.link %}
+            <!-- Link button removed as requested -->
+          {% endif %}
+        </div>
+
+        <!-- Sidebar / Meta -->
+        <div style="background: rgba(0,0,0,0.02); padding: 40px; border-left: 1px solid rgba(0,0,0,0.05);">
+          <h4 style="margin-top: 0;">关于发起方</h4>
+          <p class="muted" style="font-size: 0.95rem;">{{ item.org }} 是一家致力于可持续发展的先锋机构，在 {{ item.type }} 领域拥有丰富的实践经验。</p>
+          
+          <hr style="border: 0; border-top: 1px solid rgba(0,0,0,0.05); margin: 24px 0;">
+          
+          <h4>分享案例</h4>
+          <div style="display: flex; gap: 10px;">
+            <button id="copyLinkBtn" class="btn ghost sm" onclick="copyLink()">🔗 复制链接</button>
+            <button id="genPosterBtn" class="btn ghost sm" onclick="generatePoster()">📱 生成海报</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" style="visibility: hidden; min-width: 250px; margin-left: -125px; background-color: #333; color: #fff; text-align: center; border-radius: 2px; padding: 16px; position: fixed; z-index: 1000; left: 50%; bottom: 30px; font-size: 17px; opacity: 0; transition: opacity 0.5s, bottom 0.5s;">
+      链接已复制到剪贴板
+    </div>
+
+    <!-- Poster Modal -->
+    <div id="posterModal" style="display: none; position: fixed; z-index: 2000; left: 0; top: 0; width: 100%; height: 100%; overflow: auto; background-color: rgba(0,0,0,0.8); align-items: center; justify-content: center;">
+      <div style="position: relative; background-color: #fefefe; margin: auto; padding: 0; border: 1px solid #888; width: 90%; max-width: 400px; box-shadow: 0 4px 8px 0 rgba(0,0,0,0.2); animation-name: animatetop; animation-duration: 0.4s; border-radius: 12px; overflow: hidden;">
+        <span onclick="closeModal()" style="color: white; position: absolute; top: 10px; right: 20px; font-size: 28px; font-weight: bold; cursor: pointer; z-index: 2001; mix-blend-mode: difference;">&times;</span>
+        <div id="posterContainer" style="width: 100%; text-align: center; background: white;">
+           <!-- Canvas will be appended here or image -->
+           <p style="padding: 20px;">正在生成海报...</p>
+        </div>
+        <div style="padding: 15px; text-align: center; background: #f1f1f1;">
+          <p style="margin: 0; font-size: 0.9rem; color: #666;">长按或右键保存图片</p>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      function copyLink() {
+        const url = window.location.href;
+        navigator.clipboard.writeText(url).then(function() {
+          showToast("链接已复制到剪贴板");
+        }, function(err) {
+          console.error('Async: Could not copy text: ', err);
+          fallbackCopyTextToClipboard(url);
+        });
+      }
+
+      function fallbackCopyTextToClipboard(text) {
+        var textArea = document.createElement("textarea");
+        textArea.value = text;
+        
+        // Avoid scrolling to bottom
+        textArea.style.top = "0";
+        textArea.style.left = "0";
+        textArea.style.position = "fixed";
+
+        document.body.appendChild(textArea);
+        textArea.focus();
+        textArea.select();
+
+        try {
+          var successful = document.execCommand('copy');
+          var msg = successful ? 'successful' : 'unsuccessful';
+          if (successful) {
+            showToast("链接已复制到剪贴板");
+          } else {
+            showToast("复制失败，请手动复制");
+          }
+        } catch (err) {
+          showToast("复制失败，请手动复制");
+        }
+
+        document.body.removeChild(textArea);
+      }
+
+      function showToast(message) {
+        var x = document.getElementById("toast");
+        x.innerText = message;
+        x.style.visibility = "visible";
+        x.style.opacity = "1";
+        x.style.bottom = "50px";
+        setTimeout(function(){ 
+          x.style.visibility = "hidden";
+          x.style.opacity = "0";
+          x.style.bottom = "30px";
+        }, 3000);
+      }
+
+      function closeModal() {
+        document.getElementById('posterModal').style.display = "none";
+      }
+
+      // Close modal when clicking outside
+      window.onclick = function(event) {
+        var modal = document.getElementById('posterModal');
+        if (event.target == modal) {
+          modal.style.display = "none";
+        }
+      }
+
+      function generatePoster() {
+        const modal = document.getElementById('posterModal');
+        const container = document.getElementById('posterContainer');
+        modal.style.display = "flex";
+        container.innerHTML = '<p style="padding: 20px;">正在生成海报...</p>';
+
+        const canvas = document.createElement('canvas');
+        const ctx = canvas.getContext('2d');
+        const width = 600;
+        const height = 900;
+        canvas.width = width;
+        canvas.height = height;
+
+        // Background
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, width, height);
+
+        // Header Background
+        const grd = ctx.createLinearGradient(0, 0, width, 0);
+        grd.addColorStop(0, "#2ECC71");
+        grd.addColorStop(1, "#3498DB");
+        ctx.fillStyle = grd;
+        ctx.fillRect(0, 0, width, 10);
+
+        // Content
+        const title = {{ item.name | tojson }};
+        const org = {{ item.org | tojson }};
+        const type = {{ item.type | tojson }};
+        const impact = {{ item.impact | replace('\n', ' ') | truncate(60) | tojson }};
+        const imageUrl = {{ item.cover | tojson }};
+
+        // Helper to load image
+        const img = new Image();
+        img.crossOrigin = "Anonymous";
+        
+        img.onload = function() {
+          drawContent(img);
+        };
+        
+        img.onerror = function() {
+          drawContent(null); // Fallback if image fails (CORS or 404)
+        };
+
+        img.src = imageUrl;
+
+        function drawContent(loadedImg) {
+          // Draw Image
+          if (loadedImg) {
+            // Center crop logic
+            const hRatio = width / loadedImg.width;
+            const vRatio = 400 / loadedImg.height;
+            const ratio = Math.max(hRatio, vRatio);
+            const centerShift_x = (width - loadedImg.width * ratio) / 2;
+            const centerShift_y = (400 - loadedImg.height * ratio) / 2; 
+            ctx.drawImage(loadedImg, 0, 0, loadedImg.width, loadedImg.height, centerShift_x, centerShift_y, loadedImg.width * ratio, loadedImg.height * ratio);
+          } else {
+            // Fallback gradient
+            const grad = ctx.createLinearGradient(0, 0, 0, 400);
+            grad.addColorStop(0, '#e0eafc');
+            grad.addColorStop(1, '#cfdef3');
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, width, 400);
+            ctx.fillStyle = '#666';
+            ctx.font = '24px Arial';
+            ctx.textAlign = 'center';
+            ctx.fillText('Image Unavailable', width/2, 200);
+          }
+
+          // Image Overlay Gradient
+          const overlayGrad = ctx.createLinearGradient(0, 200, 0, 400);
+          overlayGrad.addColorStop(0, 'rgba(255,255,255,0)');
+          overlayGrad.addColorStop(1, 'rgba(255,255,255,1)');
+          ctx.fillStyle = overlayGrad;
+          ctx.fillRect(0, 200, width, 200);
+
+          // Text Content
+          ctx.textAlign = 'left';
+          
+          // Tag
+          ctx.fillStyle = '#2ECC71';
+          ctx.font = 'bold 24px Arial';
+          ctx.fillText(type, 40, 450);
+
+          // Title
+          ctx.fillStyle = '#333';
+          ctx.font = 'bold 48px Arial';
+          wrapText(ctx, title, 40, 510, 520, 60);
+
+          // Org
+          ctx.fillStyle = '#666';
+          ctx.font = '24px Arial';
+          ctx.fillText('发起方: ' + org, 40, 620);
+
+          // Impact Box
+          ctx.fillStyle = '#f0f9f4';
+          ctx.fillRect(30, 660, 540, 120);
+          ctx.strokeStyle = '#2ECC71';
+          ctx.lineWidth = 2;
+          ctx.strokeRect(30, 660, 540, 120);
+
+          ctx.fillStyle = '#27ae60';
+          ctx.font = 'italic 28px Arial';
+          wrapText(ctx, impact, 50, 710, 500, 40);
+
+          // Footer
+          ctx.fillStyle = '#eee';
+          ctx.fillRect(0, 820, width, 80);
+          ctx.fillStyle = '#888';
+          ctx.font = '20px Arial';
+          ctx.fillText('扫描二维码查看详情', 40, 865);
+          ctx.textAlign = 'right';
+          ctx.fillText('生态项目展示平台', 560, 865);
+
+          // Convert to Image
+          const dataUrl = canvas.toDataURL('image/png');
+          const finalImg = document.createElement('img');
+          finalImg.src = dataUrl;
+          finalImg.style.width = '100%';
+          finalImg.style.display = 'block';
+          
+          container.innerHTML = '';
+          container.appendChild(finalImg);
+        }
+
+        function wrapText(context, text, x, y, maxWidth, lineHeight) {
+          var words = text.split(''); // Split by char for Chinese wrapping
+          var line = '';
+          var firstLine = true;
+
+          // Simple word wrap for Chinese/English mixed
+          // Actually split by space is better for English, but char is safer for CJK mixed without complex logic
+          // Let's stick to a simpler char based approach which works okay for mixed short texts
+          
+          // Optimization: Check if pure English to split by words? No, too complex. 
+          // Let's use a simple char loop.
+          
+          for(var n = 0; n < text.length; n++) {
+            var testLine = line + text[n];
+            var metrics = context.measureText(testLine);
+            var testWidth = metrics.width;
+            if (testWidth > maxWidth && n > 0) {
+              context.fillText(line, x, y);
+              line = text[n];
+              y += lineHeight;
+            } else {
+              line = testLine;
+            }
+          }
+          context.fillText(line, x, y);
+        }
+      }
+    </script>
+      <div class="text-center" style="padding: 60px;">
+        <a href="/cases" class="btn primary">返回案例库</a>
+      </div>
+    {% endif %}
+
+  </section>
+{% endblock %}

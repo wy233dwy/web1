@@ -1,0 +1,84 @@
+{% extends 'base.html' %}
+{% block title %}生态地图{% endblock %}
+{% block content %}
+  <section class="container" style="padding-bottom: 60px;">
+    
+    <div class="text-center" style="margin: 40px 0 60px;">
+      <h2 class="page-title reveal">🌍 生态地图</h2>
+      <p class="muted reveal" style="transition-delay: 0.1s;">探索身边的绿色足迹，发现更多生态保护点位。</p>
+    </div>
+
+    <div class="map-wrap glass reveal" style="padding: 20px; transition-delay: 0.2s;">
+      
+      <!-- Visual Map Area -->
+      <div id="map" class="map" role="application" aria-label="地点示意图">
+        <!-- Background SVG Map -->
+        <div class="map-bg">
+          <svg width="100%" height="100%" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <linearGradient id="grad-water" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#3498DB;stop-opacity:0.1" />
+                <stop offset="100%" style="stop-color:#3498DB;stop-opacity:0.05" />
+              </linearGradient>
+              <filter id="glow">
+                <feGaussianBlur stdDeviation="2.5" result="coloredBlur"/>
+                <feMerge>
+                  <feMergeNode in="coloredBlur"/>
+                  <feMergeNode in="SourceGraphic"/>
+                </feMerge>
+              </filter>
+            </defs>
+            
+            <!-- Abstract Zones -->
+            <path d="M50,150 Q200,50 350,150 T650,150" fill="none" stroke="rgba(46, 204, 113, 0.1)" stroke-width="80" stroke-linecap="round" />
+            <circle cx="600" cy="450" r="120" fill="url(#grad-water)" />
+            <path d="M100,450 Q250,550 400,450 T700,450" fill="none" stroke="rgba(241, 196, 15, 0.05)" stroke-width="60" />
+
+            <!-- Connecting Route/Path -->
+            <path class="map-route" d="M150,100 Q250,200 400,150 T600,300 T400,500 T200,400" 
+                  fill="none" stroke="rgba(46, 204, 113, 0.4)" stroke-width="4" stroke-dasharray="10,10" />
+            
+            <!-- Decorative Elements -->
+            <circle cx="150" cy="100" r="8" fill="rgba(46, 204, 113, 0.3)" />
+            <circle cx="600" cy="300" r="8" fill="rgba(46, 204, 113, 0.3)" />
+            <circle cx="200" cy="400" r="8" fill="rgba(46, 204, 113, 0.3)" />
+          </svg>
+        </div>
+        <div class="map-decoration"></div>
+      </div>
+
+      <!-- Location List -->
+      <aside class="map-list" aria-label="地点列表">
+        <div class="list-header">
+          <h3>热门点位</h3>
+          <span class="badge">{{ points|length }} 个地点</span>
+        </div>
+        <ul id="location-list">
+          {% for p in points %}
+          <li class="location-card" data-id="{{ p.id }}" onclick="window.location.href='/map/{{ p.id }}'" style="cursor: pointer;">
+            <div class="card-icon">
+              {% if '公园' in p.name or '长廊' in p.name %}🌳
+              {% elif '回收' in p.name %}♻️
+              {% elif '花园' in p.name %}🌻
+              {% elif '能源' in p.name %}⚡
+              {% elif '低碳' in p.name %}🍃
+              {% else %}📍{% endif %}
+            </div>
+            <div class="card-info">
+              <h4>{{ p.name }}</h4>
+              <span class="tag {{ p.type }}">{{ p.type }}</span>
+              <p>{{ p.brief }}</p>
+            </div>
+          </li>
+          {% endfor %}
+        </ul>
+      </aside>
+
+    </div>
+  </section>
+{% endblock %}
+{% block scripts %}
+  <script>window.__MAP_POINTS__ = {{ points|tojson }};</script>
+  <script src="{{ url_for('static', filename='js/map.js') }}" defer></script>
+{% endblock %}
+
